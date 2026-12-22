@@ -352,7 +352,7 @@ export function MultiSelect<V extends string | number>({
   return (
     <Popover
       label={label}
-      panelClassName="w-72 max-w-[calc(100vw-1rem)]"
+      panelClassName="w-80 max-w-[calc(100vw-1rem)]"
       trigger={(props) => (
         <button
           type="button"
@@ -387,17 +387,17 @@ export function MultiSelect<V extends string | number>({
             const checked = selected.includes(option.value);
             return (
               <li key={String(option.value)}>
-                <label className="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-sunken has-[:focus-visible]:bg-sunken">
+                <label className="flex cursor-pointer items-start gap-2 rounded-md px-2 py-1.5 text-[13px] hover:bg-sunken has-[:focus-visible]:bg-sunken">
                   <input
                     type="checkbox"
-                    className="size-3.5 shrink-0 accent-(--primary)"
+                    className="mt-[3px] size-3.5 shrink-0 accent-(--primary)"
                     checked={checked}
                     onChange={() => toggle(option.value)}
                   />
-                  <span className="min-w-0 flex-1 truncate" title={option.label}>
+                  <span className="min-w-0 flex-1 leading-snug break-words" title={option.label}>
                     {option.label}
                   </span>
-                  {option.count != null && <span className="tnum text-xs text-subtle">{option.count.toLocaleString()}</span>}
+                  {option.count != null && <span className="tnum mt-px text-xs text-subtle">{option.count.toLocaleString()}</span>}
                 </label>
               </li>
             );
